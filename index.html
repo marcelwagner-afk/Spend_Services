@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spend Services | TIMETOACT GROUP</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      /* TIMETOACT Corporate Design */
+      --tta-dark: #0A1A29;
+      --tta-darker: #051015;
+      --tta-orange: #DA5500;
+      --tta-orange-dark: #B84800;
+      --tta-teal: #098F9B;
+      --tta-teal-light: #0AA8B6;
+      --tta-teal-dark: #067078;
+      --tta-white: #FFFFFF;
+      --tta-gray: #1A2D3D;
+      --tta-gray-light: #2A3D4D;
+      --tta-text-muted: #8A9BAA;
+      
+      /* Spend Services Accent - Deep Teal/Cyan */
+      --spend-primary: #00838F;
+      --spend-secondary: #00ACC1;
+      --spend-light: #4DD0E1;
+      --spend-accent: #84FFFF;
+    }
+    
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--tta-darker);
+      color: var(--tta-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Animated mesh gradient background */
+    .mesh-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse at 10% 20%, rgba(0, 131, 143, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(0, 172, 193, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(9, 143, 155, 0.1) 0%, transparent 40%);
+      z-index: -1;
+    }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, var(--tta-dark) 0%, transparent 100%);
+      padding: 40px 60px 80px;
+      position: relative;
+    }
+    
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-main {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    
+    .logo-accent {
+      color: var(--tta-orange);
+    }
+    
+    .logo-divider {
+      width: 1px;
+      height: 30px;
+      background: var(--tta-gray-light);
+    }
+    
+    .logo-team {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--spend-secondary);
+      letter-spacing: 2px;
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--spend-primary), var(--spend-secondary));
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 131, 143, 0.3);
+    }
+    
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 172, 193, 0.2);
+      color: var(--spend-light);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    
+    .header-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--spend-light);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+    
+    .header-title {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    
+    .header-title span {
+      background: linear-gradient(135deg, var(--spend-secondary) 0%, var(--spend-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .header-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--tta-text-muted);
+      max-width: 550px;
+      line-height: 1.8;
+    }
+    
+    .header-quote {
+      background: var(--tta-gray);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      border: 1px solid var(--tta-gray-light);
+      border-left: 4px solid var(--spend-secondary);
+    }
+    
+    .quote-text {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    
+    .quote-highlight {
+      color: var(--spend-light);
+    }
+    
+    .quote-cta {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid var(--tta-gray-light);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .quote-stat {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--spend-secondary);
+    }
+    
+    .quote-stat-label {
+      font-size: 13px;
+      color: var(--tta-text-muted);
+    }
+    
+    /* Navigation */
+    .nav {
+      background: rgba(10, 26, 41, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 0 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+    }
+    
+    .nav-tab {
+      padding: 20px 30px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tta-text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-tab:hover {
+      color: var(--tta-white);
+    }
+    
+    .nav-tab.active {
+      color: var(--tta-white);
+      border-bottom-color: var(--spend-secondary);
+    }
+    
+    /* Main Content */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 60px;
+    }
+    
+    .section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .section.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .section-header {
+      margin-bottom: 50px;
+    }
+    
+    .section-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--spend-secondary);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    
+    .section-desc {
+      font-size: 16px;
+      color: var(--tta-text-muted);
+      max-width: 700px;
+      line-height: 1.8;
+    }
+    
+    /* Pain Points Cards */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    
+    .pain-card {
+      background: var(--tta-gray);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--spend-primary), var(--spend-secondary));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .pain-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--tta-gray-light);
+    }
+    
+    .pain-card:hover::before {
+      opacity: 1;
+    }
+    
+    .pain-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+    
+    .pain-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--spend-light);
+    }
+    
+    .pain-desc {
+      font-size: 13px;
+      color: var(--tta-text-muted);
+      line-height: 1.6;
+    }
+    
+    /* Cost of Chaos */
+    .chaos-section {
+      background: linear-gradient(135deg, var(--spend-primary) 0%, var(--tta-teal-dark) 100%);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chaos-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    
+    .chaos-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .chaos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      position: relative;
+    }
+    
+    .chaos-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    
+    .chaos-icon {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+    
+    .chaos-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .chaos-item-desc {
+      font-size: 12px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+    
+    /* Solution Cards */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    
+    .solution-card {
+      background: var(--tta-gray);
+      border-radius: 20px;
+      padding: 35px;
+      transition: all 0.3s ease;
+      border: 1px solid var(--tta-gray-light);
+    }
+    
+    .solution-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--spend-secondary);
+    }
+    
+    .solution-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 172, 193, 0.2), rgba(0, 131, 143, 0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    
+    .solution-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--spend-light);
+    }
+    
+    .solution-desc {
+      font-size: 14px;
+      color: var(--tta-text-muted);
+      line-height: 1.7;
+    }
+    
+    /* Spendkey Section */
+    .spendkey-section {
+      background: var(--tta-gray);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 50px;
+      border: 1px solid var(--tta-gray-light);
+    }
+    
+    .spendkey-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .spendkey-logo {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    
+    .spendkey-logo span {
+      color: var(--spend-secondary);
+    }
+    
+    .spendkey-tagline {
+      font-size: 16px;
+      color: var(--tta-text-muted);
+    }
+    
+    .spendkey-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      position: relative;
+    }
+    
+    .spendkey-flow::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--spend-primary), var(--spend-secondary), var(--spend-light));
+      z-index: 0;
+    }
+    
+    .flow-step {
+      background: var(--tta-darker);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .flow-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--spend-primary), var(--spend-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 auto 15px;
+    }
+    
+    .flow-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--spend-light);
+    }
+    
+    .flow-desc {
+      font-size: 13px;
+      color: var(--tta-text-muted);
+      line-height: 1.6;
+    }
+    
+    /* AI Agents */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin-top: 40px;
+    }
+    
+    .agent-card {
+      background: var(--tta-darker);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .agent-card:hover {
+      background: var(--tta-gray-light);
+    }
+    
+    .agent-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .agent-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--spend-light);
+    }
+    
+    /* Services Section */
+    .services-phases {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .phase-card {
+      background: var(--tta-gray);
+      border-radius: 16px;
+      padding: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      text-align: center;
+    }
+    
+    .phase-card:hover,
+    .phase-card.active {
+      border-color: var(--spend-secondary);
+    }
+    
+    .phase-card.active {
+      background: linear-gradient(135deg, var(--tta-gray) 0%, rgba(0, 172, 193, 0.1) 100%);
+    }
+    
+    .phase-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    
+    .phase-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .phase-count {
+      font-size: 11px;
+      color: var(--tta-text-muted);
+    }
+    
+    /* Service Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .service-card {
+      background: var(--tta-gray);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .service-card:hover {
+      border-color: var(--tta-gray-light);
+    }
+    
+    .service-card.selected {
+      border-color: var(--spend-secondary);
+      background: linear-gradient(135deg, var(--tta-gray) 0%, rgba(0, 172, 193, 0.1) 100%);
+    }
+    
+    .service-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--tta-gray-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .service-card.selected .service-checkbox {
+      background: linear-gradient(135deg, var(--spend-primary), var(--spend-secondary));
+      border-color: var(--spend-secondary);
+    }
+    
+    .service-checkbox::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+    }
+    
+    .service-card.selected .service-checkbox::after {
+      opacity: 1;
+    }
+    
+    .service-content {
+      flex: 1;
+    }
+    
+    .service-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .service-desc {
+      font-size: 13px;
+      color: var(--tta-text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    
+    .service-benefit {
+      background: rgba(0, 172, 193, 0.15);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .service-benefit strong {
+      color: var(--spend-light);
+    }
+    
+    .service-meta {
+      display: flex;
+      gap: 15px;
+      font-size: 11px;
+      color: var(--tta-text-muted);
+    }
+    
+    .service-pt {
+      background: var(--tta-gray-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    
+    /* Waves Section */
+    .waves-section {
+      background: var(--tta-gray);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 50px;
+    }
+    
+    .waves-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .waves-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    
+    .wave-card {
+      background: var(--tta-darker);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .wave-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .wave-header {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .wave-card:nth-child(1) .wave-header {
+      background: linear-gradient(135deg, var(--spend-primary), var(--spend-secondary));
+    }
+    
+    .wave-card:nth-child(2) .wave-header {
+      background: linear-gradient(135deg, var(--tta-teal), var(--spend-primary));
+    }
+    
+    .wave-card:nth-child(3) .wave-header {
+      background: linear-gradient(135deg, var(--tta-teal-dark), var(--tta-teal));
+    }
+    
+    .wave-number {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+    
+    .wave-time {
+      font-size: 24px;
+      font-weight: 800;
+    }
+    
+    .wave-content {
+      padding: 25px;
+    }
+    
+    .wave-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--spend-light);
+    }
+    
+    .wave-desc {
+      font-size: 13px;
+      color: var(--tta-text-muted);
+      line-height: 1.7;
+    }
+    
+    /* Industries */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    
+    .industry-card {
+      background: var(--tta-gray);
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .industry-card:hover {
+      background: var(--tta-gray-light);
+      transform: translateY(-5px);
+    }
+    
+    .industry-icon {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+    
+    .industry-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    .industry-desc {
+      font-size: 11px;
+      color: var(--tta-text-muted);
+      line-height: 1.5;
+    }
+    
+    /* ROI Section */
+    .roi-section {
+      background: linear-gradient(135deg, var(--tta-gray) 0%, var(--tta-darker) 100%);
+      border-radius: 24px;
+      padding: 50px;
+      margin-bottom: 50px;
+      border: 1px solid var(--tta-gray-light);
+    }
+    
+    .roi-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .roi-table {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .roi-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--tta-gray-light);
+    }
+    
+    .roi-row:last-child {
+      border-bottom: none;
+    }
+    
+    .roi-row.highlight {
+      background: rgba(0, 172, 193, 0.2);
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin: 10px 0;
+    }
+    
+    .roi-label {
+      font-size: 15px;
+      color: var(--tta-text-muted);
+    }
+    
+    .roi-value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .roi-row.highlight .roi-value {
+      color: var(--spend-light);
+      font-size: 22px;
+    }
+    
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    
+    .team-card {
+      background: var(--tta-gray);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+      background: var(--tta-gray-light);
+    }
+    
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--spend-primary), var(--spend-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 15px;
+    }
+    
+    .team-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    
+    .team-role {
+      font-size: 12px;
+      color: var(--spend-light);
+      margin-bottom: 10px;
+    }
+    
+    .team-email {
+      font-size: 12px;
+      color: var(--tta-text-muted);
+    }
+    
+    /* Summary Panel */
+    .summary-panel {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 26, 41, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .summary-panel.visible {
+      transform: translateY(0);
+    }
+    
+    .summary-left {
+      display: flex;
+      gap: 40px;
+    }
+    
+    .summary-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .summary-stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--spend-secondary);
+    }
+    
+    .summary-stat-label {
+      font-size: 11px;
+      color: var(--tta-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .summary-actions {
+      display: flex;
+      gap: 15px;
+    }
+    
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--spend-primary) 0%, var(--spend-secondary) 100%);
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    
+    .cta-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    
+    .cta-subtitle {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .btn-cta {
+      background: var(--tta-dark);
+      color: white;
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-cta:hover {
+      transform: scale(1.05);
+    }
+    
+    .btn-cta-secondary {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .header-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .pain-grid,
+      .chaos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .solution-grid,
+      .waves-grid,
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .industries-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .agents-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        padding: 30px 30px 60px;
+      }
+      
+      .main {
+        padding: 40px 30px;
+      }
+      
+      .pain-grid,
+      .chaos-grid,
+      .solution-grid,
+      .services-grid,
+      .waves-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .industries-grid,
+      .agents-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .services-phases {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .spendkey-flow {
+        grid-template-columns: 1fr;
+      }
+      
+      .spendkey-flow::before {
+        display: none;
+      }
+      
+      .header-title {
+        font-size: 32px;
+      }
+      
+      .summary-panel {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-main">TIMETOACT<span class="logo-accent">GROUP</span></div>
+        <div class="logo-divider"></div>
+        <div class="logo-team">SPEND SERVICES</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" onclick="exportSelection()">Export</button>
+        <button class="btn btn-primary" onclick="window.location.href='mailto:ronald.mittermeier@timetoact-group.com?subject=Spend%20Services%20-%20Demo%20Anfrage'">Demo anfordern</button>
+      </div>
+    </div>
+    
+    <div class="header-content">
+      <div class="header-left">
+        <div class="header-badge">SPEND INTELLIGENCE & AI</div>
+        <h1 class="header-title">Von <span>Spend-Daten</span> zu Spend-Intelligenz</h1>
+        <p class="header-subtitle">Wir schaffen Transparenz über Ihre gesamten Beschaffungsausgaben und verwandeln Daten-Chaos in klare, priorisierte Handlungsempfehlungen – KI-gestützt und in wenigen Tagen.</p>
+      </div>
+      
+      <div class="header-quote">
+        <p class="quote-text">„Nicht nur sehen, was passiert – sondern <span class="quote-highlight">wissen, was zu tun ist.</span>"</p>
+        <div class="quote-cta">
+          <div>
+            <div class="quote-stat">10 Tage</div>
+            <div class="quote-stat-label">bis zur vollständigen Transparenz</div>
+          </div>
+          <div>
+            <div class="quote-stat">5-11%</div>
+            <div class="quote-stat-label">typisches Einsparpotenzial</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-tab active" data-section="problem">Das Problem</div>
+      <div class="nav-tab" data-section="loesung">Die Lösung</div>
+      <div class="nav-tab" data-section="services">Services</div>
+      <div class="nav-tab" data-section="branchen">Branchen & ROI</div>
+      <div class="nav-tab" data-section="team">Team</div>
+    </div>
+  </nav>
+  
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Section: Problem -->
+    <section class="section active" id="problem">
+      <div class="section-header">
+        <div class="section-tag">Ausgangslage</div>
+        <h2 class="section-title">Sie haben Spend-Daten. Aber haben Sie auch Spend-Intelligenz?</h2>
+        <p class="section-desc">Die meisten Unternehmen verfügen über eine Fülle von Daten, aber nicht über handlungsrelevante Erkenntnisse. Unübersichtliche Beschaffungs- und Finanzdaten schaffen Komplexität, die strategische Entscheidungen bremst.</p>
+      </div>
+      
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-icon">🔍</div>
+          <div class="pain-title">Fehlende Transparenz</div>
+          <div class="pain-desc">Keine Gesamtübersicht über Lieferantenlandschaft und Preisgestaltung.</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🐷</div>
+          <div class="pain-title">Budgetierungsprobleme</div>
+          <div class="pain-desc">Prozesse ohne die nötigen Tools, um Einsparpotenziale aufzudecken.</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">📈</div>
+          <div class="pain-title">Steigende Kosten</div>
+          <div class="pain-desc">Spiralförmig steigende Lieferantenkosten, die die Marge belasten.</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-icon">🎯</div>
+          <div class="pain-title">Fehlende Strategie</div>
+          <div class="pain-desc">Keine robuste Strategie zur Realisierung von Einsparungen.</div>
+        </div>
+      </div>
+      
+      <div class="chaos-section">
+        <h3 class="chaos-title">Der unbemerkte Preis des Daten-Chaos</h3>
+        <div class="chaos-grid">
+          <div class="chaos-item">
+            <div class="chaos-icon">💸</div>
+            <div class="chaos-item-title">Verpasste Einsparungen</div>
+            <div class="chaos-item-desc">Unbemerkte Preisabweichungen, nicht genutzte Rabatte und mangelnde Verhandlungsstärke.</div>
+          </div>
+          <div class="chaos-item">
+            <div class="chaos-icon">⏰</div>
+            <div class="chaos-item-title">Ineffiziente Kapitalbindung</div>
+            <div class="chaos-item-desc">Verpasste Möglichkeiten zur Optimierung von Zahlungszielen und Liquidität.</div>
+          </div>
+          <div class="chaos-item">
+            <div class="chaos-icon">🛡️</div>
+            <div class="chaos-item-title">Erhöhtes Risiko</div>
+            <div class="chaos-item-desc">Mangelnde Compliance und unerkannte Lieferantenrisiken werden erst reaktiv entdeckt.</div>
+          </div>
+          <div class="chaos-item">
+            <div class="chaos-icon">🧭</div>
+            <div class="chaos-item-title">Fehlende Agilität</div>
+            <div class="chaos-item-desc">Analysen, die Wochen dauern, verhindern schnelle Reaktionen auf Marktveränderungen.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Section: Lösung -->
+    <section class="section" id="loesung">
+      <div class="section-header">
+        <div class="section-tag">Transformation</div>
+        <h2 class="section-title">Von Vergangenheits-Analyse zu proaktiver Strategie</h2>
+        <p class="section-desc">Moderne Spend-Strategie geht über reaktives Reporting hinaus. Sie erfordert eine Plattform, die Daten autonom in klare, priorisierte Handlungsempfehlungen umwandelt.</p>
+      </div>
+      
+      <div class="solution-grid">
+        <div class="solution-card">
+          <div class="solution-icon">🔌</div>
+          <div class="solution-title">Sofortige Transparenz</div>
+          <div class="solution-desc">Vollständige Übersicht über alle Ausgaben und Lieferanten in Tagen statt Monaten.</div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">🤝</div>
+          <div class="solution-title">Starke Verhandlungsposition</div>
+          <div class="solution-desc">Klare, datengestützte Einsparpfade und Konsolidierungsstrategien.</div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">🎛️</div>
+          <div class="solution-title">Präzise Steuerung</div>
+          <div class="solution-desc">Realistische Forecasts und Budgetsteuerung basierend auf Echtzeitdaten.</div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">✅</div>
+          <div class="solution-title">Risikominimierung & Compliance</div>
+          <div class="solution-desc">Proaktive Identifikation von Non-Compliance und Lieferantenrisiken.</div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">🗂️</div>
+          <div class="solution-title">Strukturiertes Portfolio</div>
+          <div class="solution-desc">Optimierte Lieferantenlandschaft und gestärkte Partnerschaften.</div>
+        </div>
+        <div class="solution-card">
+          <div class="solution-icon">💰</div>
+          <div class="solution-title">Cash Recovery</div>
+          <div class="solution-desc">Direkte Wiedergewinnung von Liquidität durch Identifikation verpasster Rabatte.</div>
+        </div>
+      </div>
+      
+      <div class="spendkey-section">
+        <div class="spendkey-header">
+          <div class="spendkey-logo"><span>Spendkey</span> & Cassian AI</div>
+          <div class="spendkey-tagline">Die Brücke von Daten zu Entscheidungen</div>
+        </div>
+        
+        <div class="spendkey-flow">
+          <div class="flow-step">
+            <div class="flow-number">1</div>
+            <div class="flow-title">Sammeln & Anreichern</div>
+            <div class="flow-desc">Konsolidiert und bereinigt Daten aus Dokumenten und Systemen.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-number">2</div>
+            <div class="flow-title">Analysieren & Empfehlen</div>
+            <div class="flow-desc">KI-Agenten identifizieren Chancen und Risiken automatisch.</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-number">3</div>
+            <div class="flow-title">Umsetzen & Handeln</div>
+            <div class="flow-desc">Liefert konkrete Maßnahmen zur Kostenreduktion und Prozessoptimierung.</div>
+          </div>
+        </div>
+        
+        <div class="agents-grid">
+          <div class="agent-card">
+            <div class="agent-icon">🔨</div>
+            <div class="agent-name">E-Auktions-Eignung</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">📊</div>
+            <div class="agent-name">Preisabweichungs-Analyse</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">🌐</div>
+            <div class="agent-name">Open-Source-Alternativen</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">📉</div>
+            <div class="agent-name">Inflationskontrolle</div>
+          </div>
+          <div class="agent-card">
+            <div class="agent-icon">💵</div>
+            <div class="agent-name">Cash-Recovery</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="waves-section">
+        <h3 class="waves-title">Ihr Weg zu schnellen Erfolgen und nachhaltiger Wirkung</h3>
+        <div class="waves-grid">
+          <div class="wave-card">
+            <div class="wave-header">
+              <div class="wave-number">WELLE 1</div>
+              <div class="wave-time">≤ 90 Tage</div>
+            </div>
+            <div class="wave-content">
+              <div class="wave-title">Quick Wins</div>
+              <div class="wave-desc">Schnelle Erfolge, die unmittelbare finanzielle Wirkung zeigen und das Momentum aufbauen. Cash-Recovery und erste Einsparungen.</div>
+            </div>
+          </div>
+          <div class="wave-card">
+            <div class="wave-header">
+              <div class="wave-number">WELLE 2</div>
+              <div class="wave-time">3-6 Monate</div>
+            </div>
+            <div class="wave-content">
+              <div class="wave-title">Operative Optimierung</div>
+              <div class="wave-desc">Maßnahmen mit geringem Änderungsaufwand, die umsetzbar sind und die Basis für größere Hebel schaffen.</div>
+            </div>
+          </div>
+          <div class="wave-card">
+            <div class="wave-header">
+              <div class="wave-number">WELLE 3</div>
+              <div class="wave-time">6-9 Monate</div>
+            </div>
+            <div class="wave-content">
+              <div class="wave-title">Strukturelle Transformation</div>
+              <div class="wave-desc">Veränderungen, die Vorbereitung erfordern, aber den größten nachhaltigen Wert liefern.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Section: Services -->
+    <section class="section" id="services">
+      <div class="section-header">
+        <div class="section-tag">Leistungen</div>
+        <h2 class="section-title">Unsere Spend Services im Überblick</h2>
+        <p class="section-desc">Modulare Services von der Datenanbindung bis zur realisierten Einsparung – flexibel kombinierbar für Ihre spezifischen Anforderungen.</p>
+      </div>
+      
+      <div class="services-phases">
+        <div class="phase-card active" data-phase="transparenz">
+          <div class="phase-icon">🔍</div>
+          <div class="phase-name">Transparenz</div>
+          <div class="phase-count">4 Services</div>
+        </div>
+        <div class="phase-card" data-phase="optimierung">
+          <div class="phase-icon">⚙️</div>
+          <div class="phase-name">Optimierung</div>
+          <div class="phase-count">4 Services</div>
+        </div>
+        <div class="phase-card" data-phase="kontrolle">
+          <div class="phase-icon">📊</div>
+          <div class="phase-name">Kontrolle</div>
+          <div class="phase-count">4 Services</div>
+        </div>
+        <div class="phase-card" data-phase="spezial">
+          <div class="phase-icon">🎯</div>
+          <div class="phase-name">Spezialisiert</div>
+          <div class="phase-count">4 Services</div>
+        </div>
+      </div>
+      
+      <div class="services-grid" id="servicesGrid">
+        <!-- Services werden per JavaScript eingefügt -->
+      </div>
+    </section>
+    
+    <!-- Section: Branchen & ROI -->
+    <section class="section" id="branchen">
+      <div class="section-header">
+        <div class="section-tag">Erfahrung</div>
+        <h2 class="section-title">Branchenführer transformieren ihre Spend-Strategie</h2>
+        <p class="section-desc">In der Praxis bewährt bei führenden Unternehmen verschiedener Branchen.</p>
+      </div>
+      
+      <div class="industries-grid">
+        <div class="industry-card">
+          <div class="industry-icon">🧬</div>
+          <div class="industry-name">Pharma / FMCG</div>
+          <div class="industry-desc">Single Source of Truth – Daten aus 45+ ERP-Instanzen konsolidiert.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-icon">💼</div>
+          <div class="industry-name">Private Equity</div>
+          <div class="industry-desc">Working-Capital-Potenziale und KI-gestützte Portfolio-Optimierung.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-icon">🛒</div>
+          <div class="industry-name">Retail</div>
+          <div class="industry-desc">3-Wege-Abgleich und E-Auktions-Eignungsbewertung.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-icon">💊</div>
+          <div class="industry-name">Health & Consumer</div>
+          <div class="industry-desc">Preisabweichungsanalyse durch Master-Data-Management.</div>
+        </div>
+        <div class="industry-card">
+          <div class="industry-icon">⚡</div>
+          <div class="industry-name">Energieversorger</div>
+          <div class="industry-desc">Unternehmensweite Taxonomie für einheitliche Datengrundlage.</div>
+        </div>
+      </div>
+      
+      <div class="roi-section">
+        <h3 class="roi-title">Beispiel-Potenzialanalyse</h3>
+        <div class="roi-table">
+          <div class="roi-row">
+            <span class="roi-label">Gesamtausgaben</span>
+            <span class="roi-value">€63.21 Mio</span>
+          </div>
+          <div class="roi-row">
+            <span class="roi-label">Adressierbare Ausgaben</span>
+            <span class="roi-value">€60.81 Mio</span>
+          </div>
+          <div class="roi-row highlight">
+            <span class="roi-label">Einsparpotenzial (realistisch)</span>
+            <span class="roi-value">€6.70 Mio (11%)</span>
+          </div>
+          <div class="roi-row">
+            <span class="roi-label">Einsparpotenzial (konservativ)</span>
+            <span class="roi-value">€3.00 Mio (5%)</span>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; font-style: italic; color: var(--tta-text-muted);">
+          „Verteidigbare Einsparungen und Cashback-Gutschriften, die wirklich zählbar sind."
+        </p>
+      </div>
+      
+      <div class="cta-section">
+        <h3 class="cta-title">Starten Sie Ihre Transformation in nur 10 Tagen</h3>
+        <p class="cta-subtitle">Verwandeln Sie Ihre Beschaffungsdaten in messbare Ergebnisse – ohne IT-Aufwand.</p>
+        <div class="cta-buttons">
+          <button class="btn-cta" onclick="window.location.href='mailto:ronald.mittermeier@timetoact-group.com?subject=Spend%20Services%20-%20Interaktive%20Demo'">Interaktive Demo vereinbaren</button>
+          <button class="btn-cta btn-cta-secondary" onclick="exportSelection()">Auswahl exportieren</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Section: Team -->
+    <section class="section" id="team">
+      <div class="section-header">
+        <div class="section-tag">Ansprechpartner</div>
+        <h2 class="section-title">Ihr Spend Services Team</h2>
+        <p class="section-desc">Erfahrene Experten für Spend Management, Procurement Optimization und KI-gestützte Analysen.</p>
+      </div>
+      
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-name">Ron Mittermeier</div>
+          <div class="team-role">Senior Advisor Spend Management Consulting</div>
+          <div class="team-email">ronald.mittermeier@timetoact-group.com</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍💼</div>
+          <div class="team-name">Roxy Hintz</div>
+          <div class="team-role">Principal Consultant Spend Management</div>
+          <div class="team-email">roxy.hintz@timetoact-group.com</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍💻</div>
+          <div class="team-name">Sandra Kenzler</div>
+          <div class="team-role">Manager Project Life-Cycle & Control</div>
+          <div class="team-email">sandra.kenzler@timetoact-group.com</div>
+        </div>
+      </div>
+      
+      <div class="spendkey-section" style="margin-top: 50px;">
+        <div class="spendkey-header">
+          <div class="spendkey-logo">Technologie-Partner: <span>Spendkey</span></div>
+          <div class="spendkey-tagline">Die beste Technologie braucht exzellente Umsetzung</div>
+        </div>
+        <p style="text-align: center; color: var(--tta-text-muted); max-width: 700px; margin: 30px auto 0; line-height: 1.8;">
+          Als zertifizierter Spendkey-Partner stellen wir sicher, dass die Technologie nicht nur implementiert, sondern vollumfänglich zur Wertschöpfung genutzt wird. Die fortschrittlichste Plattform ist nur so stark wie ihre Integration in Ihre Unternehmensprozesse.
+        </p>
+        <div style="text-align: center; margin-top: 30px;">
+          <p style="color: var(--spend-light); font-weight: 600;">Alex Grundy</p>
+          <p style="color: var(--tta-text-muted); font-size: 13px;">Co-Founder & CEO, Spendkey</p>
+          <p style="color: var(--tta-text-muted); font-size: 13px;">alex.grundy@spendkey.io | www.spendkey.io</p>
+        </div>
+      </div>
+      
+      <div class="cta-section" style="margin-top: 50px;">
+        <h3 class="cta-title">„Die Technologie wird erst stark, wenn sie sauber im Unternehmenskontext ankommt."</h3>
+        <p class="cta-subtitle">— Hier kommen wir ins Spiel.</p>
+        <div class="cta-buttons">
+          <button class="btn-cta" onclick="window.location.href='mailto:ronald.mittermeier@timetoact-group.com?subject=Spend%20Services%20-%20Erstgespräch'">Erstgespräch vereinbaren</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Summary Panel -->
+  <div class="summary-panel" id="summaryPanel">
+    <div class="summary-left">
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="selectedCount">0</div>
+        <div class="summary-stat-label">Services ausgewählt</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-stat-value" id="totalPT">0</div>
+        <div class="summary-stat-label">Personentage (Ø Mittel)</div>
+      </div>
+    </div>
+    <div class="summary-actions">
+      <button class="btn btn-secondary" onclick="clearSelection()">Zurücksetzen</button>
+      <button class="btn btn-primary" onclick="exportSelection()">Word-Export</button>
+    </div>
+  </div>
+  
+  <script src="https://unpkg.com/docx@8.2.2/build/index.umd.js"></script>
+  <script>
+    // Services data
+    const services = {
+      transparenz: [
+        {
+          id: 'datenanbindung',
+          name: 'Datenanbindung & Harmonisierung',
+          desc: 'Schnelle und effiziente Verbindung Ihrer Systeme ohne IT-Aufwand zum Start.',
+          benefit: 'Kein Integrationsmarathon – vollständige Transparenz in Tagen',
+          pt: { low: 5, mid: 10, high: 20 }
+        },
+        {
+          id: 'spend-cube',
+          name: 'Spend-Cube Aufbau',
+          desc: 'Strukturierte Analyse nach Kategorien, Regionen, Business Units und Lieferanten.',
+          benefit: 'Drill-down bis zur Rechnungsposition mit Live-Filtern',
+          pt: { low: 8, mid: 15, high: 25 }
+        },
+        {
+          id: 'kategorie-taxonomie',
+          name: 'Kategorie-Taxonomie',
+          desc: 'Maßgeschneiderte Klassifizierung von direkten und indirekten Ausgaben.',
+          benefit: 'Einheitliche Datenbasis als Single Source of Truth',
+          pt: { low: 5, mid: 10, high: 18 }
+        },
+        {
+          id: 'plattform-config',
+          name: 'Plattformkonfiguration',
+          desc: 'Anpassung der Plattform auf Ihre Kategorien, Governance und Organisationsstruktur.',
+          benefit: 'Maßgeschneiderte Lösung statt Standard-Reporting',
+          pt: { low: 4, mid: 8, high: 15 }
+        }
+      ],
+      optimierung: [
+        {
+          id: 'savings-roadmap',
+          name: 'Savings-Roadmap',
+          desc: 'Umsetzungsreife Pläne, die Sie direkt dem Vorstand vorlegen können.',
+          benefit: 'Priorisierte Maßnahmen mit höchstem ROI',
+          pt: { low: 6, mid: 12, high: 22 }
+        },
+        {
+          id: 'preisabweichung',
+          name: 'Preisabweichungs-Analyse',
+          desc: 'Identifikation von Abweichungen zwischen Vertrag, Bestellung und Rechnung.',
+          benefit: '3-Wege-Abgleich für verpasste Rabatte und Überzahlungen',
+          pt: { low: 5, mid: 10, high: 18 }
+        },
+        {
+          id: 'lieferanten-konsolidierung',
+          name: 'Lieferanten-Konsolidierung',
+          desc: 'Optimierung der Lieferantenlandschaft und Identifikation von Synergien.',
+          benefit: 'Stärkere Verhandlungsposition durch Volumenbündelung',
+          pt: { low: 8, mid: 15, high: 28 }
+        },
+        {
+          id: 'eauktion-assessment',
+          name: 'E-Auktions-Eignungsbewertung',
+          desc: 'Automatische Bewertung, welche Kategorien sich für E-Auktionen eignen.',
+          benefit: 'Erwartetes Einsparpotenzial 8-12% in geeigneten Kategorien',
+          pt: { low: 3, mid: 6, high: 12 }
+        }
+      ],
+      kontrolle: [
+        {
+          id: 'budget-prognose',
+          name: 'Budgetierung & Prognose',
+          desc: 'Nutzung historischer Spend-Trends zur Optimierung der Budgetprozesse.',
+          benefit: 'Präzise Forecasts basierend auf echten Daten',
+          pt: { low: 5, mid: 10, high: 18 }
+        },
+        {
+          id: 'inflation-monitoring',
+          name: 'Inflationskontrolle',
+          desc: 'Automatische Prüfung vertraglicher Obergrenzen gegen Ist-Werte.',
+          benefit: 'Proaktive Meldung bei Verstößen und Preiserhöhungen',
+          pt: { low: 4, mid: 8, high: 15 }
+        },
+        {
+          id: 'compliance-monitoring',
+          name: 'Compliance-Monitoring',
+          desc: 'Proaktive Identifikation von Non-Compliance und Lieferantenrisiken.',
+          benefit: 'Risikominimierung und Audit-Defense',
+          pt: { low: 6, mid: 12, high: 22 }
+        },
+        {
+          id: 'cash-recovery',
+          name: 'Cash-Recovery-Analyse',
+          desc: 'Identifikation verpasster Rabatte, SLA-Gutschriften und nicht konformer Zahlungsziele.',
+          benefit: 'Direkte Wiedergewinnung von Liquidität',
+          pt: { low: 5, mid: 10, high: 18 }
+        }
+      ],
+      spezial: [
+        {
+          id: 'ma-services',
+          name: 'M&A Services',
+          desc: 'Herstellerunabhängige IT-Beratung bei Carve-Outs, Lizenzmanagement und TSAs.',
+          benefit: 'Vendor-neutrale Strategie bei komplexen Transaktionen',
+          pt: { low: 15, mid: 30, high: 60 }
+        },
+        {
+          id: 'itam-compliance',
+          name: 'ITAM & Compliance',
+          desc: 'Lebenszyklusmanagement von Hardware, Software und Lizenzen inkl. Audit-Defense.',
+          benefit: 'Schutz vor regulatorischen und Herstellerrisiken',
+          pt: { low: 10, mid: 20, high: 40 }
+        },
+        {
+          id: 'finops',
+          name: 'FinOps Consulting',
+          desc: 'Transparente und optimierte Cloud-Kosten durch Best Practices und KPIs.',
+          benefit: 'Kostenkontrolle in komplexen Cloud-Umgebungen',
+          pt: { low: 8, mid: 15, high: 30 }
+        },
+        {
+          id: 'change-begleitung',
+          name: 'Umsetzung & Change',
+          desc: 'Begleitung des Prozesses, damit Einsparungen nicht auf Folien entstehen, sondern im Ergebnis.',
+          benefit: 'Nachhaltige Transformation statt Powerpoint-Potenziale',
+          pt: { low: 10, mid: 20, high: 40 }
+        }
+      ]
+    };
+    
+    let selectedServices = new Set();
+    let currentPhase = 'transparenz';
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      renderServices('transparenz');
+      setupNavigation();
+      setupPhaseNavigation();
+    });
+    
+    // Navigation
+    function setupNavigation() {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          const section = this.dataset.section;
+          
+          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          
+          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+          document.getElementById(section).classList.add('active');
+          
+          const summaryPanel = document.getElementById('summaryPanel');
+          if (section === 'services' && selectedServices.size > 0) {
+            summaryPanel.classList.add('visible');
+          } else {
+            summaryPanel.classList.remove('visible');
+          }
+        });
+      });
+    }
+    
+    // Phase Navigation
+    function setupPhaseNavigation() {
+      document.querySelectorAll('.phase-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const phase = this.dataset.phase;
+          currentPhase = phase;
+          
+          document.querySelectorAll('.phase-card').forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          
+          renderServices(phase);
+        });
+      });
+    }
+    
+    // Render Services
+    function renderServices(phase) {
+      const grid = document.getElementById('servicesGrid');
+      const phaseServices = services[phase] || [];
+      
+      grid.innerHTML = phaseServices.map(service => `
+        <div class="service-card ${selectedServices.has(service.id) ? 'selected' : ''}" 
+             data-id="${service.id}" onclick="toggleService('${service.id}')">
+          <div class="service-checkbox"></div>
+          <div class="service-content">
+            <div class="service-name">${service.name}</div>
+            <div class="service-desc">${service.desc}</div>
+            <div class="service-benefit"><strong>Mehrwert:</strong> ${service.benefit}</div>
+            <div class="service-meta">
+              <span class="service-pt">${service.pt.low}-${service.pt.high} PT</span>
+              <span>Ø ${service.pt.mid} PT</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // Toggle Service
+    function toggleService(id) {
+      if (selectedServices.has(id)) {
+        selectedServices.delete(id);
+      } else {
+        selectedServices.add(id);
+      }
+      renderServices(currentPhase);
+      updateSummary();
+    }
+    
+    // Clear Selection
+    function clearSelection() {
+      selectedServices.clear();
+      renderServices(currentPhase);
+      updateSummary();
+    }
+    
+    // Update Summary
+    function updateSummary() {
+      const count = selectedServices.size;
+      let totalPT = 0;
+      
+      Object.values(services).flat().forEach(service => {
+        if (selectedServices.has(service.id)) {
+          totalPT += service.pt.mid;
+        }
+      });
+      
+      document.getElementById('selectedCount').textContent = count;
+      document.getElementById('totalPT').textContent = totalPT;
+      
+      const panel = document.getElementById('summaryPanel');
+      if (count > 0 && document.getElementById('services').classList.contains('active')) {
+        panel.classList.add('visible');
+      } else if (count === 0) {
+        panel.classList.remove('visible');
+      }
+    }
+    
+    // Export to Word
+    async function exportSelection() {
+      if (selectedServices.size === 0) {
+        alert('Bitte wählen Sie mindestens einen Service aus.');
+        return;
+      }
+      
+      const { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel } = docx;
+      
+      const selectedList = Object.entries(services).flatMap(([phase, items]) =>
+        items.filter(s => selectedServices.has(s.id)).map(s => ({ ...s, phase }))
+      );
+      
+      let totalPT = 0;
+      selectedList.forEach(s => totalPT += s.pt.mid);
+      
+      const phaseNames = { 
+        transparenz: 'Transparenz schaffen', 
+        optimierung: 'Einsparungen realisieren', 
+        kontrolle: 'Kontinuierliches Management',
+        spezial: 'Spezialisierte Services'
+      };
+      
+      const doc = new Document({
+        sections: [{
+          properties: {},
+          children: [
+            new Paragraph({
+              children: [new TextRun({ text: 'Spend Services', bold: true, size: 48, color: '00838F' })],
+              alignment: AlignmentType.CENTER,
+              spacing: { after: 200 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: 'Von Spend-Daten zu Spend-Intelligenz', size: 28 })],
+              alignment: AlignmentType.CENTER,
+              spacing: { after: 100 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: 'TIMETOACT GROUP', size: 24, color: '666666' })],
+              alignment: AlignmentType.CENTER,
+              spacing: { after: 400 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: `Erstellt am: ${new Date().toLocaleDateString('de-DE')}`, size: 20, color: '888888' })],
+              alignment: AlignmentType.CENTER,
+              spacing: { after: 600 }
+            }),
+            
+            new Paragraph({
+              text: 'Zusammenfassung',
+              heading: HeadingLevel.HEADING_1,
+              spacing: { before: 400, after: 200 }
+            }),
+            new Paragraph({
+              children: [
+                new TextRun({ text: `Ausgewählte Services: `, bold: true }),
+                new TextRun({ text: `${selectedList.length}` })
+              ],
+              spacing: { after: 100 }
+            }),
+            new Paragraph({
+              children: [
+                new TextRun({ text: `Geschätzter Aufwand: `, bold: true }),
+                new TextRun({ text: `${totalPT} Personentage (Ø Mittel)` })
+              ],
+              spacing: { after: 400 }
+            }),
+            
+            ...Object.entries(phaseNames).flatMap(([phase, name]) => {
+              const phaseServices = selectedList.filter(s => s.phase === phase);
+              if (phaseServices.length === 0) return [];
+              
+              return [
+                new Paragraph({
+                  text: name,
+                  heading: HeadingLevel.HEADING_2,
+                  spacing: { before: 400, after: 200 }
+                }),
+                ...phaseServices.flatMap(service => [
+                  new Paragraph({
+                    children: [new TextRun({ text: service.name, bold: true, size: 24 })],
+                    spacing: { before: 200, after: 100 }
+                  }),
+                  new Paragraph({
+                    children: [new TextRun({ text: service.desc, size: 22 })],
+                    spacing: { after: 100 }
+                  }),
+                  new Paragraph({
+                    children: [
+                      new TextRun({ text: 'Mehrwert: ', bold: true, size: 20, color: '00838F' }),
+                      new TextRun({ text: service.benefit, size: 20 })
+                    ],
+                    spacing: { after: 100 }
+                  }),
+                  new Paragraph({
+                    children: [
+                      new TextRun({ text: `Aufwand: ${service.pt.low}-${service.pt.high} PT (Ø ${service.pt.mid} PT)`, size: 20, color: '666666' })
+                    ],
+                    spacing: { after: 200 }
+                  })
+                ])
+              ];
+            }),
+            
+            new Paragraph({
+              text: 'Kontakt',
+              heading: HeadingLevel.HEADING_1,
+              spacing: { before: 600, after: 200 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: 'TIMETOACT GROUP', bold: true })],
+              spacing: { after: 100 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: 'Spend Services' })],
+              spacing: { after: 100 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: 'ronald.mittermeier@timetoact-group.com' })],
+              spacing: { after: 400 }
+            }),
+            new Paragraph({
+              children: [new TextRun({ text: '„Nicht nur sehen, was passiert – sondern wissen, was zu tun ist."', italics: true, color: '00838F' })],
+              alignment: AlignmentType.CENTER
+            })
+          ]
+        }]
+      });
+      
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Spend_Services_${new Date().toISOString().split('T')[0]}.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
